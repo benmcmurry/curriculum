@@ -26,7 +26,6 @@ include_once("teachers.php");
 
 <main class="container portfolio-main">
 	<section class="hero-card portfolio-hero portfolio-hero-full-bleed content-card-spotlight">
-		<p class="portfolio-eyebrow">Curriculum</p>
 		<h1 class="portfolio-title">Level Descriptors</h1>
 		<p class="portfolio-subtitle">These descriptors outline the language abilities students are expected to demonstrate by level and skill area, and they serve as the curricular target for instruction and assessment.</p>
 	</section>
@@ -50,7 +49,7 @@ include_once("teachers.php");
 
 	<section class="portfolio-card mb-4">
 		<div class="portfolio-card-header-level">
-			<h2 class="h4 mb-0">How to Read These Descriptors</h2>
+			<h2 class="mb-0">How to Read These Descriptors</h2>
 		</div>
 		<div class="portfolio-card-body portfolio-rich-text">
 			<p>This document describes the language ability of our students according to proficiency level and skill area. As we
@@ -89,10 +88,10 @@ include_once("teachers.php");
 			}
             echo "<a class='anchor' id='".htmlspecialchars($levels['level_short_name'], ENT_QUOTES, 'UTF-8')."'></a>";
             echo "<section class='portfolio-card mb-4'>";
-            echo "<div class='portfolio-card-header-level'><h2 class='h4 mb-0'>".htmlspecialchars($levels['level_name'], ENT_QUOTES, 'UTF-8')."</h2></div>";
+            echo "<div class='portfolio-card-header-level'><h2 class='mb-0'>".htmlspecialchars($levels['level_name'], ENT_QUOTES, 'UTF-8')."</h2></div>";
             echo "<div class='portfolio-card-body portfolio-rich-text'>";
             echo $levels['level_descriptor'];
-            echo "<h3 class='h6 mt-4 mb-3'>Courses</h3>";
+            echo "<h3 class='mt-4 mb-3'>Courses</h3>";
             echo "<div class='portfolio-item-grid'>";
 				$course_query = $elc_db->prepare("Select * from Courses where level_id = ? and active=1 order by course_order");
 								$course_query->bind_param("s",$levels['level_id']);
@@ -104,7 +103,7 @@ include_once("teachers.php");
 				echo "<p class='portfolio-stat-label'>Course</p>";
 				echo "<h4>".htmlspecialchars($courses['course_name'], ENT_QUOTES, 'UTF-8')."</h4>";
 				echo "<p class='portfolio-item-meta'>Open this course to review the current description, materials, outcomes, and connected learning experiences.</p>";
-				echo "<a class='portfolio-chip-link' role='button' data-shortName='".htmlspecialchars($courses['course_short_name'], ENT_QUOTES, 'UTF-8')."' data-name='".htmlspecialchars($courses['course_name'], ENT_QUOTES, 'UTF-8')."' title='".htmlspecialchars($courses['course_name'], ENT_QUOTES, 'UTF-8')."' href='course.php?course_id=".$courses['course_id']."'>View Course</a>";
+				echo "<a class='btn btn-outline-byu' role='button' data-shortName='".htmlspecialchars($courses['course_short_name'], ENT_QUOTES, 'UTF-8')."' data-name='".htmlspecialchars($courses['course_name'], ENT_QUOTES, 'UTF-8')."' title='".htmlspecialchars($courses['course_name'], ENT_QUOTES, 'UTF-8')."' href='course.php?course_id=".$courses['course_id']."'>View Course</a>";
 				echo "</article>";
             }
                 

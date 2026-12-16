@@ -10,8 +10,8 @@
     --editor-accent: #0062b8;
     --editor-shadow: 0 16px 40px rgba(0, 46, 93, 0.12);
     --editor-shadow-soft: 0 10px 26px rgba(0, 46, 93, 0.08);
-    --editor-radius: 22px;
-    --editor-radius-sm: 16px;
+    --editor-radius: var(--ui-radius-panel);
+    --editor-radius-sm: var(--ui-radius-card);
 }
 
 html,
@@ -87,15 +87,6 @@ body {
 .editor-panel-body p,
 .editor-diff-card p {
     max-width: 72ch;
-}
-
-.editor-eyebrow {
-    margin-bottom: 0.75rem;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--editor-accent);
 }
 
 .editor-topbar.sticky-top {
@@ -200,7 +191,7 @@ body {
     margin-bottom: 1rem;
     padding: 0.8rem 1rem;
     border: 1px solid rgba(0, 98, 184, 0.16);
-    border-radius: 14px;
+    border-radius: var(--ui-radius-card);
     background: rgba(255, 255, 255, 0.86);
     color: var(--editor-text);
     box-shadow: var(--editor-shadow-soft);
@@ -232,7 +223,7 @@ body {
     gap: 0.4rem;
     padding: 0.55rem 0.9rem;
     border: 1px solid var(--editor-border);
-    border-radius: 999px;
+    border-radius: var(--ui-radius-pill);
     background: rgba(255, 255, 255, 0.9);
     color: var(--editor-text);
     text-decoration: none;
@@ -282,7 +273,7 @@ body {
 .editor-form-grid select,
 .editor-form-grid input,
 .editor-diff-card .form-control {
-    border-radius: 14px;
+    border-radius: var(--ui-radius-control);
     border-color: var(--editor-border-strong);
     color: var(--editor-text);
     background: var(--editor-surface-strong);
@@ -440,7 +431,7 @@ body {
 .editor-table-shell select {
     width: 100%;
     border: 1px solid var(--editor-border);
-    border-radius: 12px;
+    border-radius: var(--ui-radius-control);
     padding: 0.55rem 0.75rem;
 }
 
@@ -474,7 +465,7 @@ body {
 }
 
 .connectedSortable .list-group-item {
-    border-radius: 12px !important;
+    border-radius: var(--ui-radius-control) !important;
     cursor: grab;
 }
 
@@ -509,38 +500,6 @@ del,
 del * {
     color: #9d1c1c;
     background: #fde9e9;
-}
-
-.btn-outline-primary,
-.btn-outline-secondary {
-    color: var(--editor-primary);
-    border-color: var(--editor-primary);
-    background-color: #ffffff;
-    font-weight: 600;
-}
-
-.btn-outline-primary:hover,
-.btn-outline-primary:focus,
-.btn-outline-primary:active,
-.btn-outline-secondary:hover,
-.btn-outline-secondary:focus,
-.btn-outline-secondary:active {
-    color: #ffffff;
-    background-color: var(--editor-primary);
-    border-color: var(--editor-primary);
-}
-
-.btn-primary {
-    background-color: var(--editor-primary);
-    border-color: var(--editor-primary);
-    font-weight: 700;
-}
-
-.btn-primary:hover,
-.btn-primary:focus,
-.btn-primary:active {
-    background-color: #001f3f;
-    border-color: #001f3f;
 }
 
 a:focus-visible,

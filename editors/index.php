@@ -60,14 +60,14 @@ require_once __DIR__ . '/page_helpers.php';
         $learningExperienceCount = $learningExperienceCountResult ? (int) $learningExperienceCountResult->fetch_assoc()['total_learning_experiences'] : 0;
         ?>
         <?php
-        curriculum_render_editor_hero('Editor Dashboard', 'Curriculum Portfolio Editor', 'Select a level to edit descriptors, open a course to update content, or manage learning experiences and review queues from one workspace.');
+        curriculum_render_editor_hero('Curriculum Portfolio Editor', 'Select a level to edit descriptors, open a course to update content, or manage learning experiences and review queues from one workspace.');
         $dashboardActions = array(
-            array('id' => 'toPortfolio', 'href' => '../index.php', 'label' => 'Back to Site', 'icon' => 'bi bi-arrow-return-left', 'class' => 'btn btn-outline-secondary'),
-            array('id' => 'toUsers', 'href' => 'users.php', 'label' => 'Manage Access', 'icon' => 'bi bi-table', 'class' => 'btn btn-outline-secondary'),
-            array('href' => 'manage-levels.php', 'label' => 'Manage Levels', 'icon' => 'bi bi-layers', 'class' => 'btn btn-primary'),
+            array('id' => 'toPortfolio', 'href' => '../index.php', 'label' => 'Back to Site', 'icon' => 'bi bi-arrow-return-left', 'class' => 'btn btn-outline-byu'),
+            array('id' => 'toUsers', 'href' => 'users.php', 'label' => 'Manage Access', 'icon' => 'bi bi-table', 'class' => 'btn btn-outline-byu'),
+            array('href' => 'manage-levels.php', 'label' => 'Manage Levels', 'icon' => 'bi bi-layers', 'class' => 'btn btn-byu'),
         );
         if (isset($net_id) && (string) $net_id == "blm39") {
-            $dashboardActions[] = array('id' => 'toProfileEditor', 'href' => 'profile-editor.php', 'label' => 'Edit Profile Data', 'icon' => 'bi bi-person-gear', 'class' => 'btn btn-outline-secondary');
+            $dashboardActions[] = array('id' => 'toProfileEditor', 'href' => 'profile-editor.php', 'label' => 'Edit Profile Data', 'icon' => 'bi bi-person-gear', 'class' => 'btn btn-outline-byu');
         }
         curriculum_render_editor_actions('Dashboard actions', $dashboardActions);
         ?>
@@ -118,10 +118,10 @@ require_once __DIR__ . '/page_helpers.php';
             $levelHeadingId = "level-title-" . $levelId;
             echo "<section id='level-".$levelId."' class='editor-level card mb-4' aria-labelledby='".$levelHeadingId."'>";
             echo "<div class='card-header d-flex flex-wrap justify-content-between align-items-center gap-2'>";
-            echo "<h2 class='h5 mb-0' id='".$levelHeadingId."'>".$levelName."</h2>";
+            echo "<h2 class='mb-0' id='".$levelHeadingId."'>".$levelName."</h2>";
             echo "<div class='editor-card-actions'>";
             echo "<span class='editor-level-meta'>Level workspace</span>";
-            echo "<a class='btn btn-outline-secondary btn-sm' href='level-edit.php?level_id=".$levelId."'><i class='bi bi-pencil-square'></i> Edit level</a>";
+            echo "<a class='btn btn-outline-byu btn-sm' href='level-edit.php?level_id=".$levelId."'><i class='bi bi-pencil-square'></i> Edit level</a>";
             echo "</div>";
             echo "</div>";
             echo "<div class='card-body'><div class='editor-level-grid'>";
@@ -138,7 +138,7 @@ require_once __DIR__ . '/page_helpers.php';
                 echo "<article class='editor-course-card'>";
                 echo "<div class='admin-card h-100'>";
                 echo "<div class='admin-card-header d-flex justify-content-between align-items-center gap-2'>";
-                echo "<h3 id='course-".$courseId."' class='h6 mb-0 text-white' data-shortName='".$courseShortName."' data-name='".$courseName."'>".$courseName."</h3>";
+                echo "<h3 id='course-".$courseId."' class='mb-0 text-white' data-shortName='".$courseShortName."' data-name='".$courseName."'>".$courseName."</h3>";
                 echo "<a class='text-white fs-5 editor-link-button' aria-label='Edit course ".$courseName."' title='Edit course ".$courseName."' href='course-edit.php?course_id=".$courseId."'><i class='bi bi-pencil-square'></i><span class='visually-hidden'>Edit course</span></a>";
                 echo "</div>";
                 echo "<div class='admin-card-body'>";
@@ -163,7 +163,7 @@ require_once __DIR__ . '/page_helpers.php';
                 echo "</ul>";
                 echo "</div>";
                 echo "<div class='admin-card-footer d-grid'>";
-                echo "<a class='btn btn-outline-primary btn-sm' href='le-edit.php?learningExperienceId=new&course_id=".$courseId."'><i class='bi bi-plus'></i> Add learning experience</a>";
+                echo "<a class='btn btn-outline-byu btn-sm' href='le-edit.php?learningExperienceId=new&course_id=".$courseId."'><i class='bi bi-plus'></i> Add learning experience</a>";
                 echo "</div>";
                 echo "</div></article>";
             }
@@ -173,7 +173,7 @@ require_once __DIR__ . '/page_helpers.php';
         <?php if (isset($net_id) && in_array((string) $net_id, array("blm39", "karimay"), true)) { ?>
         <section id="review-section" class="editor-panel pt-0" aria-labelledby="review-heading">
             <div class="editor-panel-header editor-panel-header-course">
-                <h2 id="review-heading" class="h4 mb-0">Review Submitted Changes</h2>
+                <h2 id="review-heading" class="mb-0">Review Submitted Changes</h2>
             </div>
             <div class="editor-panel-body">
             <ul class="editor-review-list mb-3">

@@ -148,10 +148,10 @@ $result = $query->get_result();
     if ($auth && $access) { ?>
     <main id="main-content" class="container editor-main py-4">
         <?php
-        curriculum_render_editor_hero('Administration', 'Access Table', 'Manage who can edit the curriculum and which contributors have teacher or admin access.');
+        curriculum_render_editor_hero('Access Table', 'Manage who can edit the curriculum and which contributors have teacher or admin access.');
         curriculum_render_editor_actions('Access actions', array(
-            array('id' => 'toPortfolio', 'href' => '../index.php', 'label' => 'Back to Site', 'icon' => 'bi bi-arrow-return-left', 'class' => 'btn btn-outline-secondary'),
-            array('id' => 'toEditor', 'href' => 'index.php', 'label' => 'Editor Dashboard', 'icon' => 'bi bi-pencil', 'class' => 'btn btn-outline-secondary'),
+            array('id' => 'toPortfolio', 'href' => '../index.php', 'label' => 'Back to Site', 'icon' => 'bi bi-arrow-return-left', 'class' => 'btn btn-outline-byu'),
+            array('id' => 'toEditor', 'href' => 'index.php', 'label' => 'Editor Dashboard', 'icon' => 'bi bi-pencil', 'class' => 'btn btn-outline-byu'),
         ));
         ?>
 
@@ -160,7 +160,7 @@ $result = $query->get_result();
 
         <section class="editor-panel mb-4">
             <div class="editor-panel-header editor-panel-header-course">
-                <h2 class="h5 mb-0">User Access Management</h2>
+                <h2 class="mb-0">User Access Management</h2>
             </div>
             <div class="editor-panel-body">
                 <div class="editor-table-shell">
@@ -192,7 +192,7 @@ $result = $query->get_result();
                         </select>
                     </td>
                     <td>
-                        <button type="button" class="btn btn-success" id="addUser" onclick="addUser()">
+                        <button type="button" class="btn btn-byu" id="addUser" onclick="addUser()">
                             <i class="bi bi-person-fill-add" aria-hidden="true"></i> Add
                         </button>
                     </td>
@@ -230,7 +230,7 @@ $result = $query->get_result();
                             </select>
                         </td>
                         <td>
-                        <button type="button" class="btn btn-danger" id="removeUser" onclick="removeUser(<?php echo $users['id']; ?>)"><i class='bi bi-person-fill-x'></i> Remove</button>
+                        <button type="button" class="btn btn-danger-byu" id="removeUser" onclick="removeUser(<?php echo $users['id']; ?>)"><i class='bi bi-person-fill-x'></i> Remove</button>
                         </td>
                     </tr>
                 <?php }

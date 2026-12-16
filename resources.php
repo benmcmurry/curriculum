@@ -24,7 +24,6 @@
 
 	<main class="container portfolio-main">
 		<section class="hero-card portfolio-hero content-card-spotlight">
-			<p class="portfolio-eyebrow">Resources</p>
 			<h1 class="portfolio-title">Teaching Resources</h1>
 			<p class="portfolio-subtitle">The following shared resources are available to support teaching at the English Language Center.</p>
 		</section>

@@ -161,11 +161,11 @@ $result_edits = $query_edits->get_result();
     <?php require_once dirname(__DIR__) . "/content/shared-shell.php"; curriculum_render_editor_header(); ?>
     <main class="container editor-main py-4">
         <?php
-        curriculum_render_editor_hero('Review Queue', 'Review Level Edits', $level_name);
+        curriculum_render_editor_hero('Review Level Edits', $level_name);
         curriculum_render_editor_actions('Review actions', array(
-            array('id' => 'go_back', 'href' => 'index.php', 'label' => 'Back to Dashboard', 'icon' => 'bi bi-grid-3x3-gap', 'class' => 'btn btn-outline-secondary'),
-            array('href' => 'level-edit.php?level_id=' . $level_id, 'label' => 'Open Editable Version', 'icon' => 'bi bi-arrow-up-right-square', 'class' => 'btn btn-outline-secondary'),
-            array('id' => 'save', 'href' => null, 'label' => 'Publish Approved Changes', 'icon' => 'bi bi-check2-square', 'class' => 'btn btn-primary ms-auto'),
+            array('id' => 'go_back', 'href' => 'index.php', 'label' => 'Back to Dashboard', 'icon' => 'bi bi-grid-3x3-gap', 'class' => 'btn btn-outline-byu'),
+            array('href' => 'level-edit.php?level_id=' . $level_id, 'label' => 'Open Editable Version', 'icon' => 'bi bi-arrow-up-right-square', 'class' => 'btn btn-outline-byu'),
+            array('id' => 'save', 'href' => null, 'label' => 'Publish Approved Changes', 'icon' => 'bi bi-check2-square', 'class' => 'btn btn-byu ms-auto'),
         ));
         ?>
 

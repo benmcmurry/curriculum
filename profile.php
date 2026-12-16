@@ -34,7 +34,6 @@ require_once __DIR__ . '/content/page_helpers.php';
     <main class="container portfolio-main">
         <?php
         curriculum_render_portfolio_hero(array(
-            'eyebrow' => 'Profile',
             'title' => 'ELC Lab School Profile',
             'subtitle' => 'This profile summarizes key teaching opportunities, scholarly output, and reference material used to document the ELC’s work as a lab school.',
             'actions' => array(
@@ -64,7 +63,7 @@ require_once __DIR__ . '/content/page_helpers.php';
 
         <section id="p" class="portfolio-card mb-4">
             <div class="portfolio-card-header-level">
-                <h2 class="h4 mb-0">Our Pedagogy</h2>
+                <h2 class="mb-0">Our Pedagogy</h2>
             </div>
             <div class="portfolio-card-body portfolio-rich-text">
         <p><strong>Principled Pedagogical Practices of ELC Teachers</strong></p>
@@ -87,7 +86,7 @@ require_once __DIR__ . '/content/page_helpers.php';
 
         <section id="to" class="portfolio-card mb-4">
             <div class="portfolio-card-header-course">
-                <h2 class="h4 mb-0">Teaching Opportunities</h2>
+                <h2 class="mb-0">Teaching Opportunities</h2>
             </div>
             <div class="portfolio-card-body">
         <div class="portfolio-table-card">
@@ -181,7 +180,7 @@ EOF;
 
         <section id="rp" class="portfolio-card mb-4">
             <div class="portfolio-card-header-course">
-                <h2 class="h4 mb-0">Research, Publications, and Presentations</h2>
+                <h2 class="mb-0">Research, Publications, and Presentations</h2>
             </div>
             <div class="portfolio-card-body">
             <div class="portfolio-table-card">
@@ -306,11 +305,11 @@ EOF;
                             </select>
                         </label>
                         <div id="pager" aria-label="Pagination" class="portfolio-toolbar">
-                            <button class="btn btn-light" id="prev">Prev</button>
+                            <button class="btn btn-outline-byu" id="prev">Prev</button>
                             <span class="muted">
                                 Page <span id="pageNum">1</span> of <span id="pageCount">1</span>
                             </span>
-                            <button class="btn btn-light" id="next">Next</button>
+                            <button class="btn btn-outline-byu" id="next">Next</button>
                         </div>
                     </div>
                 </div>

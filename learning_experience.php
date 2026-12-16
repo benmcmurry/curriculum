@@ -60,17 +60,16 @@ include_once("teachers.php");
 
         <main class="container portfolio-main">
             <section class="hero-card portfolio-hero content-card-spotlight">
-                <p class="portfolio-eyebrow">Learning Experience</p>
                 <h1 class="portfolio-title"><?php echo htmlspecialchars($le_name, ENT_QUOTES, 'UTF-8'); ?></h1>
                 <p class="portfolio-subtitle">Review the activity overview and see which courses currently connect to this learning experience.</p>
                 <div class="portfolio-chip-group mt-4">
                     <?php if ($backCourseId !== null) { ?>
-                    <a class="portfolio-chip-link" href="course.php?course_id=<?php echo $backCourseId; ?>">
+                    <a class="btn btn-outline-byu" href="course.php?course_id=<?php echo $backCourseId; ?>">
                         Back to <?php echo htmlspecialchars($backCourseName); ?>
                     </a>
                     <?php } ?>
                     <?php if ($backLevelShortName !== null) { ?>
-                    <a class="portfolio-chip-link" href="levels.php#<?php echo htmlspecialchars($backLevelShortName); ?>">
+                    <a class="btn btn-outline-byu" href="levels.php#<?php echo htmlspecialchars($backLevelShortName); ?>">
                         Back to <?php echo htmlspecialchars($backLevelName); ?>
                     </a>
                     <?php } ?>
@@ -95,7 +94,7 @@ include_once("teachers.php");
 
             <section class="portfolio-card mb-4">
                 <div class="portfolio-card-header-course">
-                    <h2 class="h4 mb-0">Learning Experience Overview</h2>
+                    <h2 class="mb-0">Learning Experience Overview</h2>
                 </div>
                 <div class="portfolio-card-body portfolio-rich-text">
                     <?php echo $description; ?>
@@ -104,7 +103,7 @@ include_once("teachers.php");
 
             <section class="portfolio-card mb-4">
                 <div class="portfolio-card-header-course">
-                    <h2 class="h5 mb-0">Connected Courses</h2>
+                    <h2 class="mb-0">Connected Courses</h2>
                 </div>
                 <div class="portfolio-card-body">
                     <div class="portfolio-item-grid">
@@ -127,7 +126,7 @@ include_once("teachers.php");
                         echo "<p class='portfolio-stat-label'>Connected Course</p>";
                         echo "<h3>" . htmlspecialchars($levelShortName . " " . $courseName, ENT_QUOTES, 'UTF-8') . "</h3>";
                         echo "<p class='portfolio-item-meta'>Open the course page to see where this learning experience fits into the broader sequence.</p>";
-                        echo "<a class='portfolio-chip-link' title='" . htmlspecialchars($levelShortName . " " . $courseName, ENT_QUOTES, 'UTF-8') . "' id='" . (int) $courseId . "' href='course.php?course_id=$courseId'>View Course</a>";
+                        echo "<a class='btn btn-outline-byu' title='" . htmlspecialchars($levelShortName . " " . $courseName, ENT_QUOTES, 'UTF-8') . "' id='" . (int) $courseId . "' href='course.php?course_id=$courseId'>View Course</a>";
                         echo "</article>";
                     }
                     ?>

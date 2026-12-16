@@ -28,7 +28,6 @@ require_once __DIR__ . '/content/page_helpers.php';
 <main id="main-content" class="container portfolio-main">
     <?php
     curriculum_render_portfolio_hero(array(
-        'eyebrow' => 'Curriculum Portfolio',
         'title' => 'Guiding Principles for ELC Curriculum',
         'subtitle' => 'This portfolio explains the principles that shape curriculum design, pedagogical practice, skill-area instruction, and student learning across the ELC.',
     ));
@@ -42,7 +41,7 @@ require_once __DIR__ . '/content/page_helpers.php';
 
     <section id='curriculum' class="portfolio-card mb-4">
         <div class="portfolio-card-header-level">
-            <h2 class="h4 mb-0">Curriculum Development and Curricular Change</h2>
+            <h2 class="mb-0">Curriculum Development and Curricular Change</h2>
         </div>
         <div class="portfolio-card-body">
             <p>We define curriculum as: all of our school-sponsored activities along with the associated materials,
@@ -68,7 +67,7 @@ require_once __DIR__ . '/content/page_helpers.php';
 
     <section id='ppp' class="portfolio-card mb-4">
         <div class="portfolio-card-header-level">
-            <h2 class="h4 mb-0">Pedagogical Practice</h2>
+            <h2 class="mb-0">Pedagogical Practice</h2>
         </div>
         <div class="portfolio-card-body portfolio-rich-text">
             <p>ELC teachers strive to exemplify the following pedagogical practices for themselves, their students, and all who
@@ -177,7 +176,7 @@ require_once __DIR__ . '/content/page_helpers.php';
 
     <section id='skill_area' class="portfolio-card mb-4">
         <div class="portfolio-card-header-level">
-            <h2 class="h4 mb-0">Teaching Specific Language Skills</h2>
+            <h2 class="mb-0">Teaching Specific Language Skills</h2>
         </div>
         <div class="portfolio-card-body portfolio-rich-text">
             <?php
@@ -194,7 +193,7 @@ require_once __DIR__ . '/content/page_helpers.php';
 
     <section id='students' class="portfolio-card mb-4">
         <div class="portfolio-card-header-level">
-            <h2 class="h4 mb-0">Student Learning</h2>
+            <h2 class="mb-0">Student Learning</h2>
         </div>
         <div class="portfolio-card-body portfolio-rich-text">
             <p>We believe that student learning is optimized when students are:</p>

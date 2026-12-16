@@ -16,7 +16,7 @@ if ($currentUser) {
         array('Logout' => $logoutUrl)
     );
 } else {
-    $button = "<a href='" . htmlspecialchars(shared_auth_login_url(curriculum_current_url_without_auth_params(), 'curriculum'), ENT_QUOTES, 'UTF-8') . "'>Login</a>";
+    $button = "<a href='" . htmlspecialchars(shared_auth_login_url(curriculum_current_url_without_auth_params(), 'curriculum'), ENT_QUOTES, 'UTF-8') . "'>Log in</a>";
 }
 
 if (isset($_REQUEST['logout'])) {

@@ -6,13 +6,12 @@
   --ui-ink: #16324f;
   --ui-muted: #5b7088;
   --ui-border: #d7dfeb;
-  --ui-surface: rgba(255, 255, 255, 0.94);
+  --portfolio-surface: rgba(255, 255, 255, 0.94);
   --ui-surface-strong: #ffffff;
-  --ui-surface-alt: rgba(245, 248, 252, 0.94);
   --ui-shadow: 0 16px 40px rgba(0, 46, 93, 0.12);
   --ui-shadow-soft: 0 10px 28px rgba(0, 46, 93, 0.08);
-  --ui-radius: 22px;
-  --ui-radius-sm: 16px;
+  --ui-radius: var(--ui-radius-panel);
+  --ui-radius-sm: var(--ui-radius-card);
   --ui-header-offset: 72px;
 }
 
@@ -23,7 +22,7 @@ body {
 
 body {
   margin: 0;
-  font-family: "Public Sans", sans-serif;
+  font-family: var(--ui-font-body);
   color: var(--ui-ink);
   line-height: 1.6;
   padding-top: var(--ui-header-offset);
@@ -59,7 +58,7 @@ a:focus {
   top: -3rem;
   z-index: 2000;
   padding: 0.75rem 1rem;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: var(--ui-navy);
   color: #fff;
   font-weight: 700;
@@ -101,7 +100,7 @@ main [id] {
 .portfolio-info-card,
 .portfolio-table-card {
   border: 1px solid var(--ui-border);
-  background: var(--ui-surface);
+  background: var(--portfolio-surface);
   box-shadow: var(--ui-shadow);
 }
 
@@ -156,10 +155,8 @@ main [id] {
   flex: 0 0 auto;
   margin: 0;
   color: var(--ui-navy);
-  font-size: 0.88rem;
+  font-size: var(--ui-heading-2);
   font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
 }
 
 .program-divider span {
@@ -199,14 +196,9 @@ main [id] {
   box-shadow: none;
 }
 
-.eyebrow,
-.portfolio-eyebrow {
+.portfolio-course-level {
   margin-bottom: 0.75rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ui-blue);
+  font-weight: 600;
 }
 
 h1,
@@ -219,25 +211,25 @@ h6 {
 }
 
 h1 {
-  font-size: clamp(1.85rem, 3.5vw, 2.6rem);
+  font-size: var(--ui-heading-1);
   line-height: 1.08;
   margin: 0 0 0.9rem;
 }
 
 h2 {
-  font-size: 1.22rem;
+  font-size: var(--ui-heading-2);
   line-height: 1.2;
   margin: 0 0 0.65rem;
 }
 
 h3 {
-  font-size: 1.02rem;
+  font-size: var(--ui-heading-3);
   line-height: 1.3;
   margin: 1rem 0 0.5rem;
 }
 
 h4 {
-  font-size: 0.92rem;
+  font-size: var(--ui-heading-4);
   line-height: 1.35;
   margin: 0.9rem 0 0.45rem;
 }
@@ -423,7 +415,7 @@ th,
   display: block;
   padding: 0.32rem 0.65rem;
   border: 1px solid rgba(0, 62, 116, 0.2);
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: rgba(255, 255, 255, 0.66);
   color: var(--ui-navy);
   font-size: 0.9rem;
@@ -514,40 +506,19 @@ th,
   gap: 0.6rem;
 }
 
-.portfolio-chip,
-.portfolio-course-links .btn,
-.portfolio-chip-link {
+.portfolio-chip {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   min-height: 2.3rem;
   padding: 0.55rem 0.85rem;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   color: var(--ui-navy);
   background: var(--ui-surface-strong);
   border: 1px solid rgba(0, 46, 93, 0.16);
   box-shadow: none;
   font-weight: 600;
   text-decoration: none;
-  transition:
-    transform 160ms ease,
-    box-shadow 160ms ease,
-    border-color 160ms ease,
-    background-color 160ms ease,
-    color 160ms ease;
-}
-
-.portfolio-chip:hover,
-.portfolio-chip:focus,
-.portfolio-course-links .btn:hover,
-.portfolio-course-links .btn:focus,
-.portfolio-chip-link:hover,
-.portfolio-chip-link:focus {
-  transform: translateY(-1px);
-  color: #fff;
-  background: var(--ui-blue);
-  border-color: var(--ui-blue);
-  box-shadow: 0 10px 20px rgba(0, 98, 184, 0.16);
 }
 
 .portfolio-item-grid {
@@ -693,11 +664,6 @@ th,
   gap: 0.65rem;
 }
 
-.portfolio-actions .btn,
-.portfolio-actions .portfolio-chip-link {
-  min-height: 2.4rem;
-}
-
 ins,
 ins * {
   color: #0d6b2f;
@@ -716,28 +682,6 @@ del * {
   color: var(--ui-ink);
   margin-bottom: 0.45rem;
   display: block;
-}
-
-.btn-primary {
-  background-color: var(--ui-navy);
-  border-color: var(--ui-navy);
-}
-
-.btn-primary:hover,
-.btn-primary:focus {
-  background-color: #001f3f;
-  border-color: #001f3f;
-}
-
-.btn-outline-primary {
-  color: var(--ui-navy);
-  border-color: var(--ui-navy);
-}
-
-.btn-outline-primary:hover,
-.btn-outline-primary:focus {
-  background-color: var(--ui-navy);
-  border-color: var(--ui-navy);
 }
 
 .arrow {

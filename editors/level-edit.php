@@ -175,14 +175,14 @@ function save() {
       if ($auth && $access) { ?>
 	  	<main id="main-content" class="container editor-main py-4">
 			<?php
-			curriculum_render_editor_hero('Level Editor', $level_name, 'Update the level name, short name, status, and descriptor that power the published curriculum pages.');
+			curriculum_render_editor_hero($level_name, 'Update the level name, short name, status, and descriptor that power the published curriculum pages.');
 			$levelActions = array(
-				array('id' => 'toPortfolio', 'href' => '../levels.php#' . $level_short_name, 'label' => 'Open Live Level', 'icon' => 'bi bi-arrow-up-right-square', 'class' => 'btn btn-outline-secondary'),
-				array('id' => 'go_back', 'href' => 'index.php', 'label' => 'Editor Dashboard', 'icon' => 'bi bi-grid-3x3-gap', 'class' => 'btn btn-outline-secondary'),
+				array('id' => 'toPortfolio', 'href' => '../levels.php#' . $level_short_name, 'label' => 'Open Live Level', 'icon' => 'bi bi-arrow-up-right-square', 'class' => 'btn btn-outline-byu'),
+				array('id' => 'go_back', 'href' => 'index.php', 'label' => 'Editor Dashboard', 'icon' => 'bi bi-grid-3x3-gap', 'class' => 'btn btn-outline-byu'),
 			);
-			if ($previousLevelId) { $levelActions[] = array('id' => 'previous', 'href' => 'level-edit.php?level_id=' . $previousLevelId, 'label' => 'Previous Level', 'icon' => 'bi bi-arrow-left-circle', 'class' => 'btn btn-outline-secondary'); }
-			if ($nextLevelId) { $levelActions[] = array('id' => 'next', 'href' => 'level-edit.php?level_id=' . $nextLevelId, 'label' => 'Next Level', 'icon' => 'bi bi-arrow-right-circle', 'class' => 'btn btn-outline-secondary'); }
-			$levelActions[] = array('id' => 'save', 'href' => null, 'label' => 'Save Changes', 'icon' => 'bi bi-save2', 'class' => 'btn btn-primary ms-auto');
+			if ($previousLevelId) { $levelActions[] = array('id' => 'previous', 'href' => 'level-edit.php?level_id=' . $previousLevelId, 'label' => 'Previous Level', 'icon' => 'bi bi-arrow-left-circle', 'class' => 'btn btn-outline-byu'); }
+			if ($nextLevelId) { $levelActions[] = array('id' => 'next', 'href' => 'level-edit.php?level_id=' . $nextLevelId, 'label' => 'Next Level', 'icon' => 'bi bi-arrow-right-circle', 'class' => 'btn btn-outline-byu'); }
+			$levelActions[] = array('id' => 'save', 'href' => null, 'label' => 'Save Changes', 'icon' => 'bi bi-save2', 'class' => 'btn btn-byu ms-auto');
 			curriculum_render_editor_actions('Editor actions', $levelActions);
 			?>
 
@@ -191,7 +191,7 @@ function save() {
 
 			<section class="editor-panel mb-3">
 				<div class="editor-panel-header editor-panel-header-level">
-					<h2 class="h4 mb-0">Level Editor: <?php echo $level_name; ?></h2>
+					<h2 class="mb-0">Level Editor: <?php echo $level_name; ?></h2>
 				</div>
 				<div class="editor-panel-body editor-form-grid">
 		<label for="level_short_name" class="form-label">Level Short Name</label>

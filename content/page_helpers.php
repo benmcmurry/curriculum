@@ -2,16 +2,12 @@
 
 function curriculum_render_portfolio_hero(array $config): void
 {
-    $eyebrow = isset($config['eyebrow']) ? (string) $config['eyebrow'] : '';
     $title = isset($config['title']) ? (string) $config['title'] : '';
     $subtitle = isset($config['subtitle']) ? (string) $config['subtitle'] : '';
     $stats = isset($config['stats']) && is_array($config['stats']) ? $config['stats'] : array();
     $actions = isset($config['actions']) && is_array($config['actions']) ? $config['actions'] : array();
 
     echo "<section class='hero-card portfolio-hero portfolio-hero-full-bleed content-card-spotlight'>";
-    if ($eyebrow !== '') {
-        echo "<p class='portfolio-eyebrow'>" . htmlspecialchars($eyebrow, ENT_QUOTES, 'UTF-8') . "</p>";
-    }
     echo "<h1 class='portfolio-title'>" . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . "</h1>";
     if ($subtitle !== '') {
         echo "<p class='portfolio-subtitle'>" . htmlspecialchars($subtitle, ENT_QUOTES, 'UTF-8') . "</p>";
@@ -22,7 +18,7 @@ function curriculum_render_portfolio_hero(array $config): void
         foreach ($actions as $action) {
             $href = isset($action['href']) ? (string) $action['href'] : '#';
             $label = isset($action['label']) ? (string) $action['label'] : '';
-            echo "<a class='portfolio-chip-link' href='" . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . "'>" . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . "</a>";
+            echo "<a class='btn btn-outline-byu' href='" . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . "'>" . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . "</a>";
         }
         echo "</div>";
     }

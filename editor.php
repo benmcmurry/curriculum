@@ -21,12 +21,11 @@ require_once "teachers.php";
 
 <main id="main-content" class="container portfolio-main">
     <section class="hero-card portfolio-hero content-card-spotlight">
-        <p class="portfolio-eyebrow">Editor</p>
         <h1 class="portfolio-title">Curriculum Editing Workspace</h1>
         <p class="portfolio-subtitle">Use the current editor workspace to manage level descriptors, course content, learning experiences, user access, and profile statistics.</p>
         <div class="portfolio-chip-group mt-4">
-            <a class="portfolio-chip-link" href="editors/index.php">Open Editor Dashboard</a>
-            <a class="portfolio-chip-link" href="index.php">Back to Portfolio</a>
+            <a class="btn btn-byu" href="editors/index.php">Open Editor Dashboard</a>
+            <a class="btn btn-outline-byu" href="index.php">Back to Portfolio</a>
         </div>
     </section>
 
@@ -35,19 +34,19 @@ require_once "teachers.php";
             <p class="portfolio-stat-label">Levels and Courses</p>
             <h2>Open the main editor dashboard</h2>
             <p class="portfolio-item-meta">Browse levels, courses, and learning experiences in the redesigned editor workspace.</p>
-            <a class="portfolio-chip-link" href="editors/index.php">Go to Dashboard</a>
+            <a class="btn btn-outline-byu" href="editors/index.php">Go to Dashboard</a>
         </article>
         <article class="portfolio-item-card">
             <p class="portfolio-stat-label">Access</p>
             <h2>Manage editor permissions</h2>
             <p class="portfolio-item-meta">Update user access and role settings for curriculum contributors.</p>
-            <a class="portfolio-chip-link" href="editors/users.php">Open Access Table</a>
+            <a class="btn btn-outline-byu" href="editors/users.php">Open Access Table</a>
         </article>
         <article class="portfolio-item-card">
             <p class="portfolio-stat-label">Profile Data</p>
             <h2>Edit profile statistics and citations</h2>
             <p class="portfolio-item-meta">Maintain the institutional profile tables and citation library that support the public profile page.</p>
-            <a class="portfolio-chip-link" href="editors/profile-editor.php">Open Profile Editor</a>
+            <a class="btn btn-outline-byu" href="editors/profile-editor.php">Open Profile Editor</a>
         </article>
     </section>
 </main>

@@ -193,14 +193,14 @@ if ($message) { ?>
 if ($auth && $access) { ?>
 	<main id="main-content" class="container editor-main py-4">
 		<?php
-		curriculum_render_editor_hero('Course Editor', $level_name . ' - ' . $course_name, 'Edit the public-facing course summary, materials, learning outcomes, and resource links that appear in the curriculum portfolio.');
+		curriculum_render_editor_hero($level_name . ' - ' . $course_name, 'Edit the public-facing course summary, materials, learning outcomes, and resource links that appear in the curriculum portfolio.');
 		$courseActions = array(
-			array('id' => 'toPortfolio', 'href' => '../course.php?course_id=' . $course_id, 'label' => 'Open Live Course', 'icon' => 'bi bi-arrow-up-right-square', 'class' => 'btn btn-outline-secondary'),
-			array('id' => 'go_back', 'href' => 'index.php', 'label' => 'Editor Dashboard', 'icon' => 'bi bi-grid-3x3-gap', 'class' => 'btn btn-outline-secondary'),
+			array('id' => 'toPortfolio', 'href' => '../course.php?course_id=' . $course_id, 'label' => 'Open Live Course', 'icon' => 'bi bi-arrow-up-right-square', 'class' => 'btn btn-outline-byu'),
+			array('id' => 'go_back', 'href' => 'index.php', 'label' => 'Editor Dashboard', 'icon' => 'bi bi-grid-3x3-gap', 'class' => 'btn btn-outline-byu'),
 		);
-		if ($previousCourseId) { $courseActions[] = array('id' => 'previous', 'href' => 'course-edit.php?course_id=' . $previousCourseId, 'label' => 'Previous Course', 'icon' => 'bi bi-arrow-left-circle', 'class' => 'btn btn-outline-secondary'); }
-		if ($nextCourseId) { $courseActions[] = array('id' => 'next', 'href' => 'course-edit.php?course_id=' . $nextCourseId, 'label' => 'Next Course', 'icon' => 'bi bi-arrow-right-circle', 'class' => 'btn btn-outline-secondary'); }
-		$courseActions[] = array('id' => 'save', 'href' => null, 'label' => 'Save Changes', 'icon' => 'bi bi-save2', 'class' => 'btn btn-primary ms-auto');
+		if ($previousCourseId) { $courseActions[] = array('id' => 'previous', 'href' => 'course-edit.php?course_id=' . $previousCourseId, 'label' => 'Previous Course', 'icon' => 'bi bi-arrow-left-circle', 'class' => 'btn btn-outline-byu'); }
+		if ($nextCourseId) { $courseActions[] = array('id' => 'next', 'href' => 'course-edit.php?course_id=' . $nextCourseId, 'label' => 'Next Course', 'icon' => 'bi bi-arrow-right-circle', 'class' => 'btn btn-outline-byu'); }
+		$courseActions[] = array('id' => 'save', 'href' => null, 'label' => 'Save Changes', 'icon' => 'bi bi-save2', 'class' => 'btn btn-byu ms-auto');
 		curriculum_render_editor_actions('Editor actions', $courseActions);
 		?>
 
@@ -209,7 +209,7 @@ if ($auth && $access) { ?>
 
 		<section class="editor-panel mb-3">
 			<div class="editor-panel-header editor-panel-header-course">
-				<h2 class="h4 mb-0">Course Editor: <?php echo $level_name." - ".$course_name; ?></h2>
+				<h2 class="mb-0">Course Editor: <?php echo $level_name." - ".$course_name; ?></h2>
 			</div>
 			<div class="editor-panel-body editor-form-grid">
 		

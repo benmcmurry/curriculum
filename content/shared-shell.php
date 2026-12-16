@@ -86,7 +86,7 @@ if (!function_exists('curriculum_render_site_header')) {
             'auth_href' => $loginUrl,
             'logout_href' => $logoutUrl,
             'menu_items' => $curriculumNavUserItems,
-            'sign_in_label' => 'Login',
+            'sign_in_label' => 'Log in',
             'sign_out_label' => 'Logout',
         ));
     }
@@ -121,7 +121,7 @@ if (!function_exists('curriculum_render_editor_header')) {
             'auth_href' => $loginUrl,
             'logout_href' => $logoutUrl,
             'menu_items' => $curriculumEditorMenuItems,
-            'sign_in_label' => 'Login',
+            'sign_in_label' => 'Log in',
             'sign_out_label' => 'Logout',
         ));
     }
@@ -149,7 +149,7 @@ if (!function_exists('curriculum_render_footer')) {
                     'items' => array(
                         array('label' => 'Profile', 'href' => curriculum_shell_path($pathPrefix, $profilePath)),
                         array(
-                            'label' => $currentUser ? 'Logout' : 'Login',
+                            'label' => $currentUser ? 'Logout' : 'Log in',
                             'href' => $currentUser
                                 ? shared_auth_logout_url(curriculum_current_url_without_auth_params(), 'curriculum')
                                 : shared_auth_login_url(curriculum_current_url_without_auth_params(), 'curriculum'),

@@ -35,7 +35,6 @@ require_once __DIR__ . '/content/page_helpers.php';
 
         <?php
         curriculum_render_portfolio_hero(array(
-            'eyebrow' => 'Curriculum',
             'title' => 'Courses',
             'subtitle' => 'Browse courses by level, jump to a section quickly, or open an individual course page for descriptions, outcomes, and connected learning experiences.',
         ));
@@ -70,7 +69,7 @@ require_once __DIR__ . '/content/page_helpers.php';
             <a class="anchor" id="<?php echo htmlspecialchars($level['level_short_name'], ENT_QUOTES, 'UTF-8'); ?>"></a>
             <section class="portfolio-card mb-4">
                 <div class="portfolio-card-header-level">
-                    <h2 class="h4 mb-0"><?php echo htmlspecialchars($level['level_name'], ENT_QUOTES, 'UTF-8'); ?></h2>
+                    <h2 class="mb-0"><?php echo htmlspecialchars($level['level_name'], ENT_QUOTES, 'UTF-8'); ?></h2>
                 </div>
                 <div class="portfolio-card-body">
                     <div class="portfolio-item-grid">
@@ -84,11 +83,11 @@ require_once __DIR__ . '/content/page_helpers.php';
                             }
                             ?>
                             <article class="portfolio-item-card">
-                                <p class="portfolio-stat-label">Course</p>
+
                                 <h3><?php echo htmlspecialchars($courseLabel, ENT_QUOTES, 'UTF-8'); ?></h3>
                                 <p class="portfolio-item-meta">Open the course page for descriptions, materials, outcomes, and linked learning experiences.</p>
                                 <a
-                                    class="portfolio-chip-link"
+                                    class="btn btn-outline-byu"
                                     title="<?php echo htmlspecialchars((string) $course['course_name'], ENT_QUOTES, 'UTF-8'); ?>"
                                     href="course.php?course_id=<?php echo urlencode((string) $course['course_id']); ?>"
                                 >

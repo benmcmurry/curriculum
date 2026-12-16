@@ -137,8 +137,8 @@ document.addEventListener("DOMContentLoaded", function () {
             })
             .then(function (html) {
                 modalBody.innerHTML = html;
-                modalFooter.innerHTML = '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button><button type="button" id="' +
-                    dataURL + '" class="save btn btn-primary">Save changes</button>';
+                modalFooter.innerHTML = '<button type="button" class="btn btn-outline-byu" data-bs-dismiss="modal">Close</button><button type="button" id="' +
+                    dataURL + '" class="save btn btn-byu">Save changes</button>';
                 var saveButton = modalFooter.querySelector(".save");
                 if (saveButton) {
                     saveButton.addEventListener("click", function () {
@@ -229,10 +229,10 @@ function deletePopup(id) {
     <?php if ($auth && $access) { ?>
     <main id="main-content" class="container editor-main py-4">
         <?php
-        curriculum_render_editor_hero('Profile Editor', 'Lab School Profile Data', 'Maintain the teaching opportunity statistics and citation records that feed the public profile page.');
+        curriculum_render_editor_hero('Lab School Profile Data', 'Maintain the teaching opportunity statistics and citation records that feed the public profile page.');
         curriculum_render_editor_actions('Editor actions', array(
-            array('href' => '../profile.php', 'label' => 'View Live Page', 'icon' => 'bi bi-back', 'class' => 'btn btn-outline-secondary'),
-            array('href' => 'index.php', 'label' => 'Editor Dashboard', 'icon' => 'bi bi-grid-3x3-gap', 'class' => 'btn btn-outline-secondary'),
+            array('href' => '../profile.php', 'label' => 'View Live Page', 'icon' => 'bi bi-back', 'class' => 'btn btn-outline-byu'),
+            array('href' => 'index.php', 'label' => 'Editor Dashboard', 'icon' => 'bi bi-grid-3x3-gap', 'class' => 'btn btn-outline-byu'),
         ));
         ?>
         <p class="editor-helper-note">Statistics save when a cell loses focus. Citation edits open in a modal editor and save when you confirm the changes.</p>
@@ -240,7 +240,7 @@ function deletePopup(id) {
 
         <section class="editor-panel mb-3">
             <div class="editor-panel-header editor-panel-header-level">
-                <h2 class="h4 mb-0">Profile Editor</h2>
+                <h2 class="mb-0">Profile Editor</h2>
             </div>
             <div class="editor-panel-body">
                 <p class="mb-0">Update profile statistics and citations used in the curriculum portfolio.</p>
@@ -249,8 +249,8 @@ function deletePopup(id) {
 
         <section class="editor-panel mb-3">
             <div class="editor-panel-header editor-panel-header-course d-flex justify-content-between align-items-center">
-                <h2 class="h5 mb-0">Edit Statistics</h2>
-                <button type='button' class='btn btn-outline-primary btn-sm' id="add_semester"><i class="bi bi-plus"></i> Add Semester Row</button>
+                <h2 class="mb-0">Edit Statistics</h2>
+                <button type='button' class='btn btn-outline-byu btn-sm' id="add_semester"><i class="bi bi-plus"></i> Add Semester Row</button>
             </div>
             <div class="editor-panel-body">
                 <div class="editor-table-shell">
@@ -313,7 +313,7 @@ function deletePopup(id) {
 
         <section class="editor-panel mb-3">
             <div class="editor-panel-header editor-panel-header-course">
-                <h2 class="h5 mb-0">Edit Citations</h2>
+                <h2 class="mb-0">Edit Citations</h2>
             </div>
             <div class="editor-panel-body">
                 <div class="editor-table-shell">
@@ -340,11 +340,11 @@ function deletePopup(id) {
 			?>
             <tr>
                 <td> <a href="javascript:void(0);" data-href="<?php echo $pubs['id']; ?>" onclick="openCitationPopup('<?php echo $pubs['id']; ?>'); return false;"
-                        class='btn btn-primary openPopup'><i class="bi bi-pencil"></i>Edit</a></td>
+                        class='btn btn-byu openPopup'><i class="bi bi-pencil"></i>Edit</a></td>
                 <td> <?php echo $pubs['year']; ?></td>
                 <td> <?php echo $pubs['type']; ?></td>
                 <td> <?php echo $pubs['citation']; ?></td>
-                <td> <a id='delete-<?php echo $pubs['id']; ?>'  class='btn btn-danger' onClick='deletePopup(this.id)'><i class="bi bi-trash"></i>Delete</a></td>
+                <td> <a id='delete-<?php echo $pubs['id']; ?>'  class='btn btn-danger-byu' onClick='deletePopup(this.id)'><i class="bi bi-trash"></i>Delete</a></td>
 
             </tr>
             <?php

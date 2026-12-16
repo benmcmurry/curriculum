@@ -227,17 +227,16 @@ if ($message) { ?>
 <?php if ($auth && $access) { ?>
     <main id="main-content" class="container editor-main py-4">
         <section class="editor-hero">
-            <p class="editor-eyebrow">Learning Experience Editor</p>
-            <h1 class="h3 mb-2"><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?></h1>
+            <h1 class="mb-2"><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?></h1>
             <p class="mb-0">Edit the activity description, manage its emphasis, and connect it to the courses where it belongs.</p>
         </section>
 
         <section class="editor-topbar sticky-top mb-3" aria-label="Editor actions">
             <div class="d-flex flex-wrap gap-2">
-                <a type="button" class="btn btn-outline-secondary" id="toPortfolio" href="../learning_experience.php?id=<?php echo $learningExperienceId;?>"><i class="bi bi-arrow-up-right-square"></i> Open Live Page</a>
-                <a type="button" class="btn btn-outline-secondary" id="go_back" href="index.php"><i class="bi bi-grid-3x3-gap"></i> Editor Dashboard</a>
-                <a type="button" class="btn btn-primary ms-auto" id="save"><i class="bi bi-save2"></i> Save Changes</a>
-                <a type="button" class="btn btn-danger" id="delete"><i class="bi bi-trash"></i> Delete Learning Experience</a>
+                <a type="button" class="btn btn-outline-byu" id="toPortfolio" href="../learning_experience.php?id=<?php echo $learningExperienceId;?>"><i class="bi bi-arrow-up-right-square"></i> Open Live Page</a>
+                <a type="button" class="btn btn-outline-byu" id="go_back" href="index.php"><i class="bi bi-grid-3x3-gap"></i> Editor Dashboard</a>
+                <button type="button" class="btn btn-byu ms-auto" id="save"><i class="bi bi-save2"></i> Save Changes</button>
+                <button type="button" class="btn btn-danger-byu" id="delete"><i class="bi bi-trash"></i> Delete Learning Experience</button>
             </div>
         </section>
 
@@ -246,7 +245,7 @@ if ($message) { ?>
 
         <section class="editor-panel mb-3">
             <div class="editor-panel-header editor-panel-header-course">
-                <h2 class="h4 mb-0">LE &amp; A Editor: <?php echo $name; ?></h2>
+                <h2 class="mb-0">LE &amp; A Editor: <?php echo $name; ?></h2>
             </div>
             <div class="editor-panel-body editor-form-grid">
             <div class="content">
@@ -283,7 +282,7 @@ if ($message) { ?>
 
         <section class="editor-panel mb-3">
             <div class="editor-panel-header editor-panel-header-course">
-                <h2 class='h5 mb-0'>Courses</h2>
+                <h2 class='mb-0'>Courses</h2>
             </div>
             <div class="editor-panel-body">
                 <p> Drag the courses from the Other courses list to connect the course with this learning experience. Drag courses from the Connected Courses list to disconnect them from the Learning Experience. </p>

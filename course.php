@@ -50,14 +50,14 @@ $query = $elc_db->prepare("Select *, Levels.level_name, Skill_areas.skill_area_p
 
     <main class="container portfolio-main">
         <section class="hero-card portfolio-hero content-card-spotlight">
-            <p class="portfolio-eyebrow"><?php echo htmlspecialchars($course['level_name'], ENT_QUOTES, 'UTF-8'); ?></p>
             <h1 class="portfolio-title"><?php echo htmlspecialchars($course['course_name'], ENT_QUOTES, 'UTF-8'); ?></h1>
+            <p class="portfolio-course-level"><?php echo htmlspecialchars($course['level_name'], ENT_QUOTES, 'UTF-8'); ?></p>
             <p class="portfolio-subtitle">Review the course description, emphasis, materials, learning outcomes, and connected learning experiences for this part of the curriculum.</p>
             <div class="portfolio-chip-group mt-4">
-                <a class="portfolio-chip-link" href="courses.php">All Courses</a>
-                <a class="portfolio-chip-link" href="levels.php#<?php echo htmlspecialchars((string) $course['level_short_name'], ENT_QUOTES, 'UTF-8'); ?>">Back to Level</a>
+                <a class="btn btn-outline-byu" href="courses.php">All Courses</a>
+                <a class="btn btn-outline-byu" href="levels.php#<?php echo htmlspecialchars((string) $course['level_short_name'], ENT_QUOTES, 'UTF-8'); ?>">Back to Level</a>
                 <?php if ($auth && $teacher_access > 0) { ?>
-                    <a class="portfolio-chip-link" href="https://byu.box.com/s/3sp7037dloc3ponmddtxk9hhd42po6wb">Teacher Resources</a>
+                    <a class="btn btn-outline-byu" href="https://byu.box.com/s/3sp7037dloc3ponmddtxk9hhd42po6wb">Teacher Resources</a>
                 <?php } ?>
             </div>
         </section>
@@ -78,7 +78,7 @@ $query = $elc_db->prepare("Select *, Levels.level_name, Skill_areas.skill_area_p
 
         <section class="portfolio-card mb-4" id="course-overview">
             <div class="portfolio-card-header-course d-flex justify-content-between align-items-center">
-                <h2 class="h4 mb-0">Course Overview</h2>
+                <h2 class="mb-0">Course Overview</h2>
             </div>
             <div class="portfolio-card-body">
                 <?php if ($course['active'] == 0) { ?>
@@ -99,13 +99,13 @@ $query = $elc_db->prepare("Select *, Levels.level_name, Skill_areas.skill_area_p
                     </article>
                 </div>
 
-                <h3 class="h6 mt-4 mb-2">Course Description</h3>
+                <h3 class="mt-4 mb-2">Course Description</h3>
                 <p><?php echo $course['course_description']; ?></p>
 
-                <h3 class="h6 mb-2">Course Emphasis</h3>
+                <h3 class="mb-2">Course Emphasis</h3>
                 <p><?php echo $course['course_emphasis']; ?></p>
 
-                <h3 class="h6 mb-2">Course Books and Materials</h3>
+                <h3 class="mb-2">Course Books and Materials</h3>
                 <p><?php echo $course['course_materials']; ?></p>
             </div>
         </section>
@@ -113,7 +113,7 @@ $query = $elc_db->prepare("Select *, Levels.level_name, Skill_areas.skill_area_p
         <?php if ($course['active'] == 1) { ?>
         <section class="portfolio-card mb-4" id="course-outcomes">
             <div class="portfolio-card-header-course">
-                <h2 class="h5 mb-0">Course Learning Outcomes</h2>
+                <h2 class="mb-0">Course Learning Outcomes</h2>
             </div>
             <div class="portfolio-card-body portfolio-rich-text">
                 <?php echo $course['learning_outcomes']; ?>
@@ -122,7 +122,7 @@ $query = $elc_db->prepare("Select *, Levels.level_name, Skill_areas.skill_area_p
 
         <section class="portfolio-card mb-4" id="course-experiences">
             <div class="portfolio-card-header-course">
-                <h2 class="h5 mb-0">Assessments and Learning Experiences</h2>
+                <h2 class="mb-0">Assessments and Learning Experiences</h2>
             </div>
             <div class="portfolio-card-body">
                 <?php
@@ -166,11 +166,11 @@ $query = $elc_db->prepare("Select *, Levels.level_name, Skill_areas.skill_area_p
 
         <section class="portfolio-card mb-4" id="course-resources">
             <div class="portfolio-card-header-course">
-                <h2 class="h5 mb-0">Teacher Resources</h2>
+                <h2 class="mb-0">Teacher Resources</h2>
             </div>
             <div class="portfolio-card-body">
                 <?php if ($auth && $teacher_access > 0) { ?>
-                    <a type="button" class="btn btn-outline-primary" href="https://byu.box.com/s/3sp7037dloc3ponmddtxk9hhd42po6wb">Box Resources</a>
+                    <a type="button" class="btn btn-outline-byu" href="https://byu.box.com/s/3sp7037dloc3ponmddtxk9hhd42po6wb">Box Resources</a>
                 <?php } else { ?>
                     <p class="mb-0">Teachers can login to see additional resources.</p>
                 <?php } ?>
