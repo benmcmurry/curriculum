@@ -1,6 +1,19 @@
 <?php
 require_once dirname(__DIR__) . '/bootstrap.php';
 require_once dirname(__DIR__, 2) . '/shared-ui/layout.php';
+require_once dirname(__DIR__) . '/includes/feedback.php';
+
+if (!function_exists('curriculum_feedback_endpoint_url')) {
+    function curriculum_feedback_endpoint_url() {
+        $scriptName = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? '/index.php'));
+        $directory = dirname($scriptName);
+        if (basename($directory) === 'editors') {
+            $directory = dirname($directory);
+        }
+        $basePath = rtrim($directory, '/');
+        return ($basePath !== '' ? $basePath : '') . '/feedback/submit.php';
+    }
+}
 
 if (!function_exists('curriculum_shell_current_user')) {
     function curriculum_shell_current_user() {
@@ -107,6 +120,9 @@ if (!function_exists('curriculum_render_editor_header')) {
 
         if ($currentUser) {
             $curriculumEditorMenuItems[] = array('label' => 'Profile', 'href' => curriculum_shell_path($editorPathPrefix, 'profile-editor.php'));
+            if (curriculum_shell_user_can_edit()) {
+                $curriculumEditorMenuItems[] = array('label' => 'Feedback reports', 'href' => curriculum_shell_path($editorPathPrefix, 'feedback.php'));
+            }
         }
 
         shared_ui_render_header(array(
@@ -135,6 +151,12 @@ if (!function_exists('curriculum_render_footer')) {
         $currentUser = curriculum_shell_current_user();
 
         shared_ui_render_footer(array(
+            'feedback' => array(
+                'endpoint' => curriculum_feedback_endpoint_url(),
+                'csrf_token' => curriculum_feedback_csrf_token(),
+                'site_name' => 'Curriculum Portfolio',
+                'categories' => curriculum_feedback_categories(),
+            ),
             'columns' => array(
                 array(
                     'title' => 'Curriculum',
