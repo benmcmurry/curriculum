@@ -65,40 +65,35 @@ require_once __DIR__ . '/content/page_helpers.php';
             $coursesQuery->bind_param('s', $levelId);
             $coursesQuery->execute();
             $coursesResult = $coursesQuery->get_result();
+            $levelAnchor = htmlspecialchars($level['level_short_name'], ENT_QUOTES, 'UTF-8');
             ?>
-            <a class="anchor" id="<?php echo htmlspecialchars($level['level_short_name'], ENT_QUOTES, 'UTF-8'); ?>"></a>
-            <section class="portfolio-card mb-4">
-                <div class="portfolio-card-header-level">
-                    <h2 class="mb-0"><?php echo htmlspecialchars($level['level_name'], ENT_QUOTES, 'UTF-8'); ?></h2>
-                </div>
-                <div class="portfolio-card-body">
-                    <div class="portfolio-item-grid">
-                        <?php
-                        $hasCourses = false;
-                        while ($course = $coursesResult->fetch_assoc()) {
-                            $hasCourses = true;
-                            $courseLabel = trim((string) $course['course_name']);
-                            if (!empty($course['course_short_name'])) {
-                                $courseLabel = trim((string) $course['course_short_name']) . ' ' . $courseLabel;
-                            }
-                            ?>
-                            <article class="portfolio-item-card">
-
-                                <h3><?php echo htmlspecialchars($courseLabel, ENT_QUOTES, 'UTF-8'); ?></h3>
-                                <p class="portfolio-item-meta">Open the course page for descriptions, materials, outcomes, and linked learning experiences.</p>
-                                <a
-                                    class="btn btn-outline-byu"
-                                    title="<?php echo htmlspecialchars((string) $course['course_name'], ENT_QUOTES, 'UTF-8'); ?>"
-                                    href="course.php?course_id=<?php echo urlencode((string) $course['course_id']); ?>"
-                                >
-                                    View Course
-                                </a>
-                            </article>
-                        <?php } ?>
-                        <?php if (!$hasCourses) { ?>
-                            <p class="mb-0">No courses are currently listed for this level.</p>
-                        <?php } ?>
-                    </div>
+            <section class="mb-5" aria-labelledby="<?php echo $levelAnchor; ?>">
+                <h2 class="mb-3" id="<?php echo $levelAnchor; ?>" tabindex="-1"><?php echo htmlspecialchars($level['level_name'], ENT_QUOTES, 'UTF-8'); ?></h2>
+                <div class="portfolio-item-grid">
+                    <?php
+                    $hasCourses = false;
+                    while ($course = $coursesResult->fetch_assoc()) {
+                        $hasCourses = true;
+                        $courseLabel = trim((string) $course['course_name']);
+                        if (!empty($course['course_short_name'])) {
+                            $courseLabel = trim((string) $course['course_short_name']) . ' ' . $courseLabel;
+                        }
+                        ?>
+                        <article class="portfolio-item-card">
+                            <h3><?php echo htmlspecialchars($courseLabel, ENT_QUOTES, 'UTF-8'); ?></h3>
+                            <p class="portfolio-item-meta">Open the course page for descriptions, materials, outcomes, and linked learning experiences.</p>
+                            <a
+                                class="btn btn-outline-byu"
+                                title="<?php echo htmlspecialchars((string) $course['course_name'], ENT_QUOTES, 'UTF-8'); ?>"
+                                href="course.php?course_id=<?php echo urlencode((string) $course['course_id']); ?>"
+                            >
+                                View Course
+                            </a>
+                        </article>
+                    <?php } ?>
+                    <?php if (!$hasCourses) { ?>
+                        <p class="mb-0">No courses are currently listed for this level.</p>
+                    <?php } ?>
                 </div>
             </section>
             <?php

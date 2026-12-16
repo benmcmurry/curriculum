@@ -86,11 +86,12 @@ include_once("teachers.php");
 				$currentProgram = $levels['program'];
 				echo "<section class='program-divider'><h2>" . ($currentProgram === 'part_time' ? 'Part-time Program' : 'Full-time Program') . "</h2><span aria-hidden='true'></span></section>";
 			}
-            echo "<a class='anchor' id='".htmlspecialchars($levels['level_short_name'], ENT_QUOTES, 'UTF-8')."'></a>";
-            echo "<section class='portfolio-card mb-4'>";
-            echo "<div class='portfolio-card-header-level'><h2 class='mb-0'>".htmlspecialchars($levels['level_name'], ENT_QUOTES, 'UTF-8')."</h2></div>";
-            echo "<div class='portfolio-card-body portfolio-rich-text'>";
+            $levelAnchor = htmlspecialchars($levels['level_short_name'], ENT_QUOTES, 'UTF-8');
+            echo "<section class='mb-5' aria-labelledby='" . $levelAnchor . "'>";
+            echo "<h2 class='mb-3' id='" . $levelAnchor . "' tabindex='-1'>" . htmlspecialchars($levels['level_name'], ENT_QUOTES, 'UTF-8') . "</h2>";
+            echo "<div class='portfolio-rich-text'>";
             echo $levels['level_descriptor'];
+            echo "</div>";
             echo "<h3 class='mt-4 mb-3'>Courses</h3>";
             echo "<div class='portfolio-item-grid'>";
 				$course_query = $elc_db->prepare("Select * from Courses where level_id = ? and active=1 order by course_order");
@@ -107,7 +108,7 @@ include_once("teachers.php");
 				echo "</article>";
             }
                 
-			echo "</div></div></section>";
+				echo "</div></section>";
         }
         $result->free();
 
