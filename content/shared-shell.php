@@ -76,12 +76,11 @@ if (!function_exists('curriculum_render_site_header')) {
             array('label' => 'Home', 'href' => 'index.php'),
             array('label' => 'Levels', 'href' => 'levels.php'),
             array('label' => 'Courses', 'href' => 'courses.php'),
-            array('label' => 'Profile', 'href' => 'profile.php'),
+            array('label' => 'Profile', 'href' => 'https://localhost/elcrd/elc-profile.php'),
         );
         $curriculumNavUserItems = array();
 
         if ($currentUser) {
-            $curriculumNavUserItems[] = array('label' => 'Profile', 'href' => 'profile.php');
             if (curriculum_shell_user_can_edit()) {
                 $curriculumNavUserItems[] = array('label' => 'Edit', 'href' => 'editors/index.php');
             }
@@ -169,7 +168,7 @@ if (!function_exists('curriculum_render_footer')) {
                 array(
                     'title' => 'Support',
                     'items' => array(
-                        array('label' => 'Profile', 'href' => curriculum_shell_path($pathPrefix, $profilePath)),
+                        array('label' => 'Profile', 'href' => 'https://localhost/elcrd/elc-profile.php'),
                         array(
                             'label' => $currentUser ? 'Logout' : 'Log in',
                             'href' => $currentUser
